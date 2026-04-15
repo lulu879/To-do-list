@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Blog</title>
+</head>
+<body>
+    <style>
+        body {
+            font-family: Arial,  sans-serif;
+            background: #fafafa;
+            margin: 0;
+            padding: 20px;
+        }
+
+        /* coloful number blocks */
+        .number-blocks {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        .number {
+            width: 20px;
+            height: 20px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1em sans-serif;
+            font-weight: bold;
+            text-decoration: none;
+            margin: 0 3px;
+            transition: 0.2s, box-shadow 0.2s;
+        }
+        #num1 { background: #ff6f61;}
+        #num2 { background: #6b8e23;}
+        #num3 { background: #4682b4;}
+        #num4 { background: #daa520;}
+        .number:hover{
+            transform: scale(1, 5);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        .destination-section h2 {
+            margin-top: 15px;
+            color: #3e4a61;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+        ol {
+            margin-left: 25px;
+            color: #333;
+            font-weight: 700;
+        }
+        ol>li {
+            margin-bottom: 5px;
+        }
+        ul{
+            margin-left: 15px;
+            color: #376e6f;
+            font-weight: 500;
+        }
+
+        ul> li {
+            margin-bottom: 2px;
+            font-style: italic;
+        }
+    </style>
+    <div class="number-blocks">
+        <a href="#destination1" class="number" id="num1">1</a>
+        <a href="#destination2" class="number" id="num2">2</a>
+        <a href="#destination3" class="number" id="num3">3</a>
+        <a href="#destination4" class="number" id="num4">4</a>
+    </div>
+
+    <div class="destination-section" id="destination1">
+        <h2>Destination 1: Europe</h2>
+        <ol>
+            <li>France
+                <ul>
+                    <li>Paris</li>
+                    <li>Nice</li>
+                    <li>Marseille</li>
+                </ul>
+            </li>
+            <li>Italy
+                <ul>
+                    <li>Rome</li>
+                    <li>Florence</li>
+                    <li>Venice</li>
+                </ul>
+            </li>
+            <li>Greece
+                <ul>
+                    <li>Athens</li>
+                    <li>Thessaloniki</li>
+                    <li>Santorini</li>
+                </ul>
+            </li>
+        </ol>
+    </div>
+    <div class="destination-section" id="destination2">
+        <h3>Destination 2: Asia</h3>
+        <ol>
+            <li>Japan
+                <ul>
+                    <li>Tokyo</li>
+                    <li>Kyoto</li>
+                    <li>Osaka</li>
+                </ul>
+            </li>
+            <li>China
+                <ul>
+                    <li>Beijing</li>
+                    <li>Shanghai</li>
+                    <li>Xi'an</li>
+                </ul>
+            </li>
+            <li>India
+                <ul>
+                    <li>New Delhi</li>
+                    <li>Mumbai</li>
+                    <li>Jaipur</li>
+                </ul>
+            </li>
+        </ol>
+    </div>
+    <div class="destination-section" id="destination3">
+        <h4>Destination 3: America</h4>
+        <ol>
+            <li>USA
+                <ul>
+                    <li>New York</li>
+                    <li>Los Angeles</li>
+                    <li>Chicago</li>
+                </ul>
+            </li>
+            <li>Brazil
+                <ul>
+                    <li>Rio de Janeiro</li>
+                    <li>Sao Paulo</li>
+                    <li>Salvador</li>
+                </ul>
+            </li>
+            <li>Canada
+                <ul>
+                    <li>Toronto</li>
+                    <li>Vancouver</li>
+                    <li>Montreal</li>
+                </ul>
+            </li>
+        </ol>
+    </div>
+    <div class="destination-section" id="destination4">
+        <h5>Destination 4: Africa</h5>
+        <ol>
+            <li>South Africa
+                <ul>
+                    <li>Cape Town</li>
+                    <li>Johannesburg</li>
+                    <li>Durban</li>
+                </ul>
+            </li>
+            <li>Egypt
+                <ul>
+                    <li>Cairo</li>
+                    <li>Luxor</li>
+                    <li>Sharm El Sheikh</li>
+                </ul>
+            </li>
+            <li>Morocco
+                <ul>
+                    <li>Marrakech</li>
+                    <li>Casablanca</li>
+                    <li>Fez</li>
+                </ul>
+            </li>
+        </ol>
+    </div>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Stories</title>
+</head>
+<body>
+    <style>
+        /* stylish table borders*/
+        .styled-table {
+            border-collapse: collapse;
+            width: 80%;
+            margin: 20px auto;
+        }
+
+        .styled-table th,.styled-table td {
+            border: 2px solid #009879;
+            padding: 12px 20px;
+            text-align: center;
+        }
+
+        .styled-table th {
+            background-color: #009879;
+            color: #fff;
+            font-size: 1.1em;
+        }
+        .styled-table tr:nth-child(even) {
+            background-color: #f3f3f3;
+        }
+        
+        .styled-table tr:nth-child(odd) {
+            background-color: #eafaf1;
+        }
+
+
+        .styled-table tbody tr:hover {
+            background-color: #d2f3ff;
+        }
+        .gallery-img {
+            width: 100px;
+            height: auto;
+            border-radius: 10px;
+            transition:  transform 0.3s;
+            box-shadow: 0 4px 10px rgba( 0, 0, 0, 0.1);
+        }
+        .gallery-img:hover {
+            transform: scale(1.07);
+            box-shadow: 0 8px 24px rgba(0, 151,121,0.2);
+        }
+        .coloful-list.heading {
+            color: #016fb9;
+            font-weight: bold;
+        }
+        .coloful-list.subheading {
+            color: #10a19d;
+            font-style: italic;
+        }
+        .coloful-list ul li.subheading :hover {
+            background-color: #d2f3ff;
+            color: #ff9900;
+        }
+    </style>
+    <h2 id="destination">Travel Destinations</h2>
+    <table class="styled-table">
+        <thread>
+            <tr>
+                <th>Destination</th>
+                <th>Attraction</th>
+            </tr>
+        </thread>
+        <tbody>
+            <tr>
+                <td>Paris</td>
+                <td>
+                    <a href="#effiel=section">
+                        <img src="https://lh3.googleusercontent.com/gps-cs-s/AG0ilSwe1cifVb_G0e8omPkhS5rbv78nVp2ne3BWNP62rO1w5NtgpMx76xdnDKDgu6iTpmqrelYS5rXV1GFd3Nf_uwPvc56BF3fG0sibK5l3YvcDgqszvA89cBXidrUUgI87-9TaFi3S=s680-w680-h510" alt="Effiel Tower"
+                        class="gallery-img">
+                    </a>
+                </td>
+            </tr>
+            <tr>
+                <td>Rome</td>
+                <td>
+                    <a href="#colosseum-section">
+                        <img src="https://visit-rome-in-italy.global.ssl.fastly.net/pics/ancient-rome/colosseum/colosseum-arena-rome-italy-05.jpg?width=350&quality=75&dpr=1" alt="Colosseum"
+                        class="gallery-img">
+                    </a>
+                </td>
+            </tr>
+            <tr>
+                <td>New York</td>
+                <td>
+                    <a href="#statue-section">
+                        <img src="https://lh3.googleusercontent.com/gps-cs-s/AG0ilSz07FQQM_68RYtWuZYB-94RjVjsHkJq9_rGp-b-tIBQNFQ3GJcFmnTqDQPSyNA1oztnQigxRlys-YJKAT8isVrSLcM-yvOozzKfTtPsCd0EEK0-kv3zLeJwQ3dwUW80FY5qPZjJ=s680-w680-h510" alt="Statue of Liberty"
+                        clss="gallery-img">
+                    </a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <h3 id="effiel-section"> Effiel Tower</h3>
+    <p>
+        The Effiel Tower is a wrought-iron lattice tower on the Champ de Mars in Paris,France. Named after its designer Gustave Effiel, it was built as the entrance arch for the 1889 World's Fair. 
+        At 330 meters tall, it was the tallest structure in the world when completed and still remains an iconic symbol of Paris and France.
+    </p>
+    <h4 id="Colosseum-section"> Colosseum </h4>
+    <p>
+        The colosseum also known as the Flavian Amphitheatre, isan ancient elliptical amphitheatre in the center of Rome, Italy.
+        It was the larest amphitheater in the Roman Empire and is considered one of the greatest architectural and engineering achivements in the world.
+    </p>
+    <h5 id="Statue-section"> stature of Liberty </h5>
+    <p>
+        The Stature ofLiberty is a colossal neoclassical stucture located on Liberty Island in New York Harbor. Designed by French sculptor Frederic Auuste Bartholdi, it was a ift from the people of France to the people of the United States.
+        The statue's internal structure was designed by Gustave Effiel, the same engineer behind the Effiel Tower.  
+    </p>
+    <ul class="coloful-list">
+        <li><span class="heading"></span>
+            <ul>
+                <li class="subheading"></li>
+                <li class="subheading"></li>
+                <li class="subheading"></li>
+                </ul>
+        </li>
+    </ul>
+</body>

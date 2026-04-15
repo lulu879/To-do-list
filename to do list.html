@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>To-Do List</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <style>
+/* reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  background: #f4f4f4;
+}
+
+.container {
+  max-width: 600px;
+  margin: 40px auto;
+  background: #ffffff;
+  padding: 20px 25px 30px;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+h1 {
+  margin-bottom: 15px;
+}
+
+.add-task-area {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+#new-task-input {
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+}
+
+.btn {
+  padding: 7px 15px;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.btn-success {
+  background-color: #28a745;
+  color: #fff;
+}
+
+.btn-danger {
+  background-color: #dc3545;
+  color: #fff;
+}
+
+.btn-primary {
+  background-color: #007bff;
+  color: #fff;
+}
+
+.btn-secondary {
+  background-color: #6c757d;
+  color: #fff;
+}
+
+.btn-sm {
+  padding: 4px 8px;
+  font-size: 12px;
+}
+
+/* task list */
+#task-list {
+  list-style: none;
+  margin-top: 8px;
+  padding: 0;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f8f9fa;
+  padding: 8px 10px;
+  margin-bottom: 6px;
+  border-radius: 4px;
+}
+
+.task-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.task-text {
+  padding: 2px 6px;
+}
+
+.task-text.completed {
+  text-decoration: line-through;
+  color: #888;
+}
+
+/* dialog box */
+.dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hidden {
+  display: none;
+}
+
+.dialog {
+  background: #fff;
+  padding: 20px 25px;
+  border-radius: 6px;
+  width: 320px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+}
+
+.dialog h2 {
+  margin-bottom: 10px;
+}
+
+#edit-task-input {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  margin-bottom: 12px;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+  .input-error-shake {
+    animation: shake 0.3s;
+    border: 1px solid #dc3545 !important;
+  }
+  
+  @keyframes shake {
+    0% { transform: translateX(0); }
+    20% { transform: translateX(-5px); }
+    40% { transform: translateX(5px); }
+    60% { transform: translateX(-5px); }
+    80% { transform: translateX(5px); }
+    100% { transform: translateX(0); }
+  }
+    </style>
+
+  <div class="container">
+    <h1>To-Do List</h1>
+
+    <div class="add-task-area">
+      <input type="text" id="new-task-input" placeholder="Enter new task">
+      <button id="add-task-btn" class="btn btn-success">Add Task</button>
+    </div>
+    <div id="input-error" style="color:#dc3545; font-size:13px; min-height:18px; margin-bottom:8px;"></div>
+
+    <ul id="task-list"></ul>
+
+  <!-- Edit dialog -->
+  <div id="edit-dialog" class="dialog-backdrop hidden">
+    <div class="dialog">
+      <h2>Edit Task</h2>
+      <input type="text" id="edit-task-input" />
+      <div class="dialog-actions">
+        <button id="edit-ok-btn" class="btn btn-primary">OK</button>
+        <button id="edit-cancel-btn" class="btn btn-secondary">Cancel</button>
+      </div>
+    </div>
+  </div>
+<script>
+const taskInput = document.getElementById('new-task-input');
+const addBtn = document.getElementById('add-task-btn');
+const taskList = document.getElementById('task-list');
+
+// ADD task
+addBtn.addEventListener('click', () => {
+  const text = taskInput.value.trim();
+  const errorDiv = document.getElementById('input-error');
+  if (!text) {
+    errorDiv.textContent = 'Please enter a task.';
+    taskInput.classList.add('input-error-shake');
+    setTimeout(() => {
+      errorDiv.textContent = '';
+      taskInput.classList.remove('input-error-shake');
+    }, 1200);
+    return;
+  }
+  const li = document.createElement('li');
+  li.className = 'task-item';
+  li.innerHTML = `
+    <div class="task-left">
+      <span class="task-text">${text}</span>
+    </div>
+    <div class="task-actions">
+      <button class="edit-btn btn btn-sm btn-primary">Edit</button>
+      <button class="remove-btn btn btn-sm btn-danger">Remove</button>
+    </div>
+  `;
+  taskList.appendChild(li);
+  taskInput.value = '';
+});
+
+// EVENT DELEGATION for edit & remove
+taskList.addEventListener('click', e => {
+  const li = e.target.closest('li');
+  if (!li) return;
+
+  // Remove
+  if (e.target.classList.contains('remove-btn')) {
+    taskList.removeChild(li);
+    return;
+  }
+
+  // Edit
+  if (e.target.classList.contains('edit-btn')) {
+    const span = li.querySelector('.task-text');
+    const updated = prompt('Edit task:', span.textContent);
+    if (updated !== null && updated.trim() !== '') {
+      span.textContent = updated.trim();
+    }
+  }
+});
+</script>
+</body>
+</html>

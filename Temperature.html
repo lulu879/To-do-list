@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Temperature Converter</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f2f2f2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .converter-card {
+      background: #ffffff;
+      width: 320px;
+      padding: 20px 25px 25px;
+      border-radius: 6px;
+      box-shadow: 0 0 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .converter-card h2 {
+      text-align: center;
+      margin-top: 0;
+      margin-bottom: 15px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    input[type="text"],
+    select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #cccccc;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 4px;
+      background: #0066d3;
+      color: #ffffff;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #0066d3;
+      color: #ffffff;
+    }
+
+    #result {
+      margin-top: 15px;
+      font-size: 14px;
+      text-align: center;
+    }
+
+    #error {
+      margin-top: 8px;
+      font-size: 13px;
+      color: #d00000;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="converter-card">
+    <h2>Temperature Converter</h2>
+
+    <!-- Input field -->
+    <div class="form-group">
+      <input type="text" id="tempInput" placeholder="Enter temperature" />
+    </div>
+
+    <!-- Drop-down menu -->
+    <div class="form-group">
+      <select id="conversionType">
+        <option value="cToF">Celsius to Fahrenheit</option>
+        <option value="fToC">Fahrenheit to Celsius</option>
+      </select>
+    </div>
+
+    <!-- Convert button -->
+    <button id="convertBtn">Convert</button>
+
+    <!-- Display areas -->
+    <div id="result"></div>
+    <div id="error"></div>
+  </div>
+
+  <script>
+    // Get elements
+    const tempInput = document.getElementById("tempInput");
+    const conversionType = document.getElementById("conversionType");
+    const convertBtn = document.getElementById("convertBtn");
+    const resultDiv = document.getElementById("result");
+    const errorDiv = document.getElementById("error");
+
+    // Celsius to Fahrenheit: F = 9/5 * C + 32
+    function celsiusToFahrenheit(celsius) {
+      return (9 / 5) * celsius + 32;
+    }
+
+    // Fahrenheit to Celsius: C = 5/9 * (F - 32)
+    function fahrenheitToCelsius(fahrenheit) {
+      return (5 / 9) * (fahrenheit - 32);
+    }
+
+    // Main convert function
+    function convertTemperature() {
+      const inputValue = tempInput.value.trim();
+      errorDiv.textContent = "";
+      resultDiv.textContent = "";
+
+      // Validate numeric input
+      if (inputValue === "" || isNaN(inputValue)) {
+        errorDiv.textContent = "Please enter a valid numeric temperature.";
+        return;
+      }
+
+      const tempNumber = parseFloat(inputValue);
+      let converted;
+      let message;
+
+      // Use control structures to choose conversion
+      if (conversionType.value === "cToF") {
+        converted = celsiusToFahrenheit(tempNumber);
+        message = `${tempNumber} °C = ${converted.toFixed(2)} °F`;
+      } else {
+        converted = fahrenheitToCelsius(tempNumber);
+        message = `${tempNumber} °F = ${converted.toFixed(2)} °C`;
+      }
+
+      resultDiv.textContent = message;
+    }
+
+    // Event listener for button click
+    convertBtn.addEventListener("click", convertTemperature);
+
+    // Optional: convert automatically when user presses Enter
+    tempInput.addEventListener("keyup", function (event) {
+      if (event.key === "Enter") {
+        convertTemperature();
+      }
+    });
+  </script>
+
+</body>
+</html>
+
+
+
+

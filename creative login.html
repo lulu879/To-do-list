@@ -1,0 +1,256 @@
+!<!DOCTYPE html>
+<html lang=”en”>
+<head>
+<meta charset=”UTF-8” />
+<meta name=”viewport” content=”width=device-width, initial-scale=1” />
+<title>Creative login</title>
+<style>
+   * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        height: 100vh;
+        background:linear-gradient(135deg,#0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+        overflow: hidden;
+        position: relative;
+    }
+
+    /* animated blobs*/
+    *blob {
+        position:absolute;
+        border-radius: 50%;
+        filter: blur(20px);
+        opacity: 0.7;
+        animation: float 8s ease-in-out infinite;
+    }
+    .blob-1 {
+        width: 100px;
+        height: 180px;
+        background: linear-gradient(45deg, #ff6b9d, #c44569);
+        top: 15%;
+        left: 5%;
+        animation-delay: 0s;
+    }
+    .blob-2 {
+        width: 220px;
+        height: 220px;
+        background: linear-gradient(45deg, #4ecdc4, #26de81);
+        top: 60%;
+        left: 10%;
+        animation-delay: 2s;
+    }
+    .blob-3 {
+        width: 150px;
+        height: 150px;
+        background: linear-gradient(45deg, #a55eea, #667eea);
+        top: 25%;
+        left: 15%;
+        animation-delay: 4s;
+    }
+    @keyframes float {
+        0%, 100% {transform: translateY(0px) rotate(0deg);}
+        33% {transform: translateY(-20px) rotate(120deg);}
+        66% {transform: translateY(10px) rotate(240deg);}
+    }
+
+    /* Main Container */
+.login-container {
+    position: relative;
+    z-index: 10;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* Left Side - Visual Element */
+.left-panel {
+    width: 50%;
+    height: 100vh;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding-left: 40px;
+}
+.zdak-logo {
+    font-size: 48px;
+    font-weight: 800;
+    background: linear-gradient(45deg, #ff6b9d, #4ecdc4, #a55eea);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 40px;
+    animation: glow2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from { filter: drop-shadow(0 0 5px rgba(255, 107, 157, 0.5));}
+    to { filter: drop-shadow(0 0 20px rgba(78, 205, 196, 0.8));}
+}
+
+.blob-shapes {
+    display: flex;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.shape {
+    position: relative;
+    animation: bounce 3s ease-in-out infinite;
+}
+
+.shape:nth-child(2) {
+    animation-delay: 0.5s;
+}
+.shape:nth-child(3) {
+    animation-delay: 1s;
+}
+
+.shape-1 {
+    width: 80px;
+    height: 120px;
+    background: linear-gradient(135deg, #ff6b9d, #ff8e8e);
+    border-radius: 40px 40px 20px 20px;
+}
+.shape-2 {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, #ffd93d, #ff6b35);
+    border-radius: 50%;
+}
+.shape-3 {
+    width: 60px;
+    height: 80px;
+    background: linear-gradient(135deg, #a55eea, #7b68ee);
+    border-radius: 30px 30px 15px 15px;
+}
+
+@keyframes bounce {
+    0%, 100% {transform: translateY(0);}
+    50% {transform: translateY(-15px);}
+}
+
+
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <!--left panel with visual element-->
+        <div class="left-panel">
+            <div class="zdak-logo">ZDAK</div>
+            <div class="blob-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+            </div>
+        </div>
+
+        <!-- right panel with loin form-->
+         <div class="right-panel">
+            <div class="login-card">
+                <h1 class="welcome-text">Welcome back!</h1>
+                <p class="subtitle">Sign in your account</p>
+                <form id="loginform">
+                    <div class="input-group">
+                        <input type="email"
+                        class="input-field"placeholder="Email" required>
+                    </div>
+                    <div class="input-group"> 
+                        <input type="password"
+                        class="input-field"placeholder="password" required>
+                    </div>
+                    <button type="submit"class="login-btn"> Log in</button>
+                </form>
+            </div>
+         </div>
+    </div>
+
+    <script>
+        //animated background blobs
+        function createBlob() {
+            const blob = document.createElement('div');
+            blob.classList.add('blob');
+            blob.style.left = Math.random() * 100 + '%';
+            blob.style.top = Math.ramdom() * 100 + '%';
+            blob.style.width = (150 + Math.random() * 100) + 'px';
+            blob.style.height = (150 + Math.random() * 100) + 'px';
+            blob.style.background = `hsl(${Math.random() * 360}, 70%, 60%)`;
+            blob.style.animationDuration = (6+ Math.random() * 4) + 's';
+            blob.style.animationDelay = Math.random() * 4 + 's';
+            document.body.appendChild(blob);
+            setTimeout(() => {
+                blob.remove();
+                createBlob();
+            }, 10000);
+        }
+
+        //floating input labels effect
+        const inputs =
+        document.querySelectorAll('.input-field');
+        inputs.forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.classList.add('focused');
+            });
+            input.addEventListener('blur', function() {
+                if (!this.value) {
+                    this.parentElement.classList.remove('focused');
+                }
+            })
+        })
+
+        //form submission
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const email =
+            document.querySelector('input[type="email"]').value;
+
+            const password = 
+            document.querySelector('input[type="password"]').value;
+
+            //add loading state
+            const btn =
+            document.querySelector('.login-btn');
+            btn.textContent = 'Loggin in...';
+            btn.disabled = true;
+
+            //stimulate API call
+            setTimeout(() => {
+                alert('Login successful! Welcome back to ZDAX 🚀');
+                btn.textContent = 'Log in';
+                btn.disabled = false;
+                this.reset();
+            },2000);
+            });
+
+            //initialize animated blobs
+            for ( let i=0; i <3; i++) {
+                setTimeout(createBlob, i* 1000);
+            }
+            //mouse trail effect
+            document.addEventListener( 'mousemove',(e) => {
+                const trail =
+                document.createElement('div');
+                trail.style.position = 'fixed';
+                trail.style.left = e.clientX + 'px';
+                trail.style.top = e.clientY + 'px' ;
+                trail.style.width = '4px';
+                trail.style.height = '4px';
+                trail.style.background = 'rgba(255, 107, 157, 0.6)';
+                trail.style.borderRadius = ' 50%';
+                trail.style.pointerEvents = 'none';
+                trail.style.zIndex = '1000';
+                trail.style.transition = 'all 0.3s ease';
+                document.body.appendChild(trail);
+                setTy55imeout(() => trail.remove (), 300);    
+            }) ;  zq
+    </script>
+</body>
+</html>
